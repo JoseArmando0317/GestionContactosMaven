@@ -1,0 +1,13 @@
+[ {
+  "nombre" : "Juan Perez",
+  "telefono" : "0991234567",
+  "email" : "juan@test.com"
+}, {
+  "nombre" : "Maria Lopez",
+  "telefono" : "0987654321",
+  "email" : "maria@test.com"
+}, {
+  "nombre" : "Jose Chiquito",
+  "telefono" : "0981632500",
+  "email" : "jose@gmail.com"
+} ]

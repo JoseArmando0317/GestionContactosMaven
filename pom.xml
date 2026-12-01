@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>ec.edu.ups.interfaces</groupId>
+    <artifactId>GestionContactosMaven</artifactId>
+    <version>1.0-SNAPSHOT</version>
+
+    <!-- ===================================================================== -->
+    <!-- REQUERIMIENTO 4a: Gestión centralizada de versiones estables          -->
+    <!-- Se fijan versiones probadas y libres de vulnerabilidades críticas     -->
+    <!-- ===================================================================== -->
+    <properties>
+        <maven.compiler.source>17</maven.compiler.source>
+        <maven.compiler.target>17</maven.compiler.target>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+
+        <!-- Versiones estables de las dependencias -->
+        <!-- Versiones estables de las dependencias -->
+        <flatlaf.version>3.5.4</flatlaf.version>
+        <jackson.version>2.18.3</jackson.version>
+        <logback.version>1.5.18</logback.version>
+        <slf4j.version>2.0.17</slf4j.version>
+    </properties>
+
+    <!-- ===================================================================== -->
+    <!-- REQUERIMIENTO 2: Repositorio oficial confiable (Maven Central)        -->
+    <!-- ===================================================================== -->
+    <repositories>
+        <repository>
+            <id>central</id>
+            <name>Maven Central Repository</name>
+            <url>https://repo.maven.apache.org/maven2</url>
+        </repository>
+    </repositories>
+
+    <dependencies>
+        <!-- ================================================================= -->
+        <!-- 1. FLATLAF: Interfaz gráfica moderna para Java Swing              -->
+        <!-- ================================================================= -->
+        <dependency>
+            <groupId>com.formdev</groupId>
+            <artifactId>flatlaf</artifactId>
+            <version>${flatlaf.version}</version>
+        </dependency>
+
+        <!-- ================================================================= -->
+        <!-- 2. JACKSON DATABIND: Serialización y deserialización JSON         -->
+        <!-- ================================================================= -->
+        <dependency>
+            <groupId>com.fasterxml.jackson.core</groupId>
+            <artifactId>jackson-databind</artifactId>
+            <version>${jackson.version}</version>
+            <!-- REQUERIMIENTO 4b: Exclusión de dependencia transitiva         -->
+            <!-- Se excluye jackson-annotations transitivo para evitar         -->
+            <!-- conflictos de versiones y declararlo explícitamente abajo.    -->
+            <exclusions>
+                <exclusion>
+                    <groupId>com.fasterxml.jackson.core</groupId>
+                    <artifactId>jackson-annotations</artifactId>
+                </exclusion>
+            </exclusions>
+        </dependency>
+
+        <!-- Declaración explícita y controlada de jackson-annotations -->
+        <dependency>
+            <groupId>com.fasterxml.jackson.core</groupId>
+            <artifactId>jackson-annotations</artifactId>
+            <version>${jackson.version}</version>
+        </dependency>
+
+        <!-- ================================================================= -->
+        <!-- 3. LOGBACK CLASSIC (Biblioteca externa nueva - Requerimiento 5)   -->
+        <!-- Mejora el mantenimiento y seguridad registrando auditorías (.log) -->
+        <!-- ================================================================= -->
+        <dependency>
+            <groupId>ch.qos.logback</groupId>
+            <artifactId>logback-classic</artifactId>
+            <version>${logback.version}</version>
+            <!-- REQUERIMIENTO 4b: Exclusión de dependencia transitiva         -->
+            <!-- Se excluye slf4j-api transitivo para controlar manualmente su -->
+            <!-- versión estable y evitar duplicidad en el classpath.          -->
+            <exclusions>
+                <exclusion>
+                    <groupId>org.slf4j</groupId>
+                    <artifactId>slf4j-api</artifactId>
+                </exclusion>
+            </exclusions>
+        </dependency>
+
+        <!-- API de SLF4J con versión fijada explícitamente -->
+        <dependency>
+            <groupId>org.slf4j</groupId>
+            <artifactId>slf4j-api</artifactId>
+            <version>${slf4j.version}</version>
+        </dependency>
+    </dependencies>
+</project>
